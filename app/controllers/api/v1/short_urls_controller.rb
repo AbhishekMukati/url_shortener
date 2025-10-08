@@ -7,7 +7,7 @@ module Api
         original = params.require(:original_url)
         short = ShortUrl.new(original_url: original)
         if short.save
-          render json: { short_url: short_url_url(short.short_code), short_code: short.short_code }, status: :created
+          render json: { short_url: short_url(short.short_code), short_code: short.short_code }, status: :created
         else
           render json: { errors: short.errors.full_messages }, status: :unprocessable_entity
         end
@@ -15,6 +15,10 @@ module Api
 
       private
 
+      def default_url_options
+        { host: request.base_url }
+      end
+      
       def authenticate_api_user!
         auth_header = request.headers['Authorization']
         token = auth_header&.split(' ')&.last

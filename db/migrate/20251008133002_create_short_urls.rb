@@ -1,11 +1,11 @@
 class CreateShortUrls < ActiveRecord::Migration[7.1]
   def change
-    create_table :users do |t|
-      t.string :email, null: false
-      t.string :api_token
+    create_table :short_urls do |t|
+      t.string :original_url, null: false
+      t.string :short_code, null: false
+      t.integer :visits_count, default: 0, null: false
       t.timestamps
     end
-    add_index :users, :api_token, unique: true
-    add_index :users, :email, unique: true
+    add_index :short_urls, :short_code, unique: true
   end
 end

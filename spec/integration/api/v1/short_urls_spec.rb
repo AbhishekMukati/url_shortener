@@ -7,23 +7,24 @@ RSpec.describe 'API V1 ShortUrls', type: :request do
       consumes 'application/json'
       produces 'application/json'
 
+      parameter name: :Authorization, in: :header, type: :string, description: 'Bearer token'
       parameter name: :payload, in: :body, schema: {
         type: :object,
         properties: { original_url: { type: :string } },
         required: ['original_url']
       }
 
-      security [ bearerAuth: [] ]
+      let!(:user) { User.create!(email: 'api@example.com', api_token: SecureRandom.hex(16)) }
 
       response '201', 'created' do
+        let(:Authorization) { "Bearer #{user.api_token}" }
         let(:payload) { { original_url: 'https://example.com' } }
-        let(:Authorization) { "Bearer #{User.first.api_token}" }
         run_test!
       end
 
       response '401', 'unauthorized' do
+        let(:Authorization) { 'Bearer invalid' }
         let(:payload) { { original_url: 'https://example.com' } }
-        let(:Authorization) { 'Bearer wrong-token' }
         run_test!
       end
     end
