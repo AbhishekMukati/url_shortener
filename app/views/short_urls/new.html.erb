@@ -1,0 +1,18 @@
+<h1>Create a Short URL</h1>
+
+<%= form_with model: @short_url, url: short_urls_path, local: true do |f| %>
+  <div>
+    <%= f.label :original_url, "Long URL" %><br>
+    <%= f.text_field :original_url, placeholder: "https://example.com" %>
+  </div>
+
+  <div>
+    <%= f.submit "Shorten" %>
+  </div>
+<% end %>
+
+<% if flash[:notice] %>
+  <p><strong>Short URL:</strong> <a href="<%= flash[:notice].match(/http.*$/) %>"><%= flash[:notice] %></a></p>
+<% elsif flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
