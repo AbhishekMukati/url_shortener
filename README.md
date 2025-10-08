@@ -1,24 +1,22 @@
-# README
+# URL Shortener – Ruby on Rails
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple URL shortening service built using Ruby on Rails as part of a skill assessment task.
 
-Things you may want to cover:
+## 🚀 Features
+- Shorten any long URL via web form
+- Redirect short links to the original URL
+- Token-based authenticated API for short URL creation
+- Swagger API documentation (via rswag)
+- RSpec test coverage
 
-* Ruby version
+## 🧩 Tech Stack
+- Ruby 3.x
+- Rails 7.x
+- PostgreSQL or SQLite
+- RSpec, Rswag
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## ⚙️ Setup
+```bash
+bundle install
+rails db:create db:migrate db:seed
+rails server
